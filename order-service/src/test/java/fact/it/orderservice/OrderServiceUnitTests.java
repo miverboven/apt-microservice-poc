@@ -159,9 +159,10 @@ public class OrderServiceUnitTests {
         boolean result = orderService.placeOrder(orderRequest);
 
         // Assert
-        assertFalse(false);
+        assertFalse(result);
 
-        verify(orderRepository, times(0)).save(order);
+        verify(orderRepository, never()).save(any(Order.class));
+
     }
 
     @Test
