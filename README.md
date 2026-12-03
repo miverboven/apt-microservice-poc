@@ -1,26 +1,24 @@
-# apt-microservice-poc
+# A small Microservice PoC
 
 A runnable Spring Boot proof of concept for a small product/order shop: an API
 gateway in front of product, inventory, and order services, with MongoDB for the
 catalog and separate MySQL databases for stock and orders. It is aimed at
 developers who want a small, readable example of HTTP-based service-to-service
-communication and polyglot persistence.
+communication.
 
 > **Status:** proof of concept. There is no authentication, payment, or stock
 > reservation, and it is not production-ready.
 
-## Why this project
+## In short
 
-- **One front door.** Clients use the gateway on port `8083`; internal service
+- **One gateway.** Clients use the gateway on port `8083`; internal service
   ports and paths stay out of the client's way.
-- **Separate data stores.** Products live in MongoDB, while inventory and orders
+- **Separate DBs, one per microservice.** Products live in MongoDB, while inventory and orders
   each use their own MySQL database.
-- **A real service-to-service call.** Placing an order asks the inventory service
+- **Service-to-service calls.** Placing an order asks the inventory service
   whether every SKU is in stock, then asks the product service for current prices.
-- **One-command demo.** Docker Compose starts the gateway, three services, and
+- **Containerized.** Docker Compose starts the gateway, three services, and
   their databases with seed data.
-- **Small enough to read.** Four Maven modules, plain Spring Boot, no service
-  registry, no message broker.
 
 ```text
 Client
